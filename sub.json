@@ -1,0 +1,795 @@
+{
+  "log": {
+    "level": "warn",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "tag": "dns-cn",
+        "type": "udp",
+        "server": "223.5.5.5"
+      },
+      {
+        "tag": "dns-cn2",
+        "type": "udp",
+        "server": "119.29.29.29"
+      },
+      {
+        "tag": "dns-doh",
+        "type": "https",
+        "server": "1.1.1.1",
+        "path": "/dns-query",
+        "detour": "📶优选",
+        "domain_resolver": "dns-cn"
+      }
+    ],
+    "rules": [
+      {
+        "domain_suffix": [
+          ".cn"
+        ],
+        "server": "dns-cn"
+      },
+      {
+        "domain_suffix": [
+          ".com.cn",
+          ".net.cn",
+          ".org.cn",
+          ".gov.cn",
+          ".edu.cn"
+        ],
+        "server": "dns-cn2"
+      },
+      {
+        "domain_suffix": [
+          "youtube.com",
+          "googlevideo.com",
+          "ytimg.com",
+          "googleapis.com",
+          "gstatic.com",
+          "google.com",
+          "x.com",
+          "twitter.com",
+          "t.co",
+          "telegram.org",
+          "openai.com",
+          "chatgpt.com",
+          "github.com",
+          "githubusercontent.com",
+          "wikipedia.org",
+          "netflix.com",
+          "cloudflare.com",
+          "apple.com",
+          "facebook.com",
+          "instagram.com",
+          "openaiapi-site.com"
+        ],
+        "server": "dns-doh"
+      }
+    ],
+    "final": "dns-cn",
+    "strategy": "ipv4_only",
+    "timeout": "8s"
+  },
+  "inbounds": [
+    {
+      "type": "mixed",
+      "tag": "mixed-in",
+      "listen": "127.0.0.1",
+      "listen_port": 2080
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "PROXY",
+      "outbounds": [
+        "⚡自动·聚合",
+        "📶优选",
+        "手动分组",
+        "备用",
+        "direct"
+      ],
+      "default": "📶优选"
+    },
+    {
+      "type": "selector",
+      "tag": "手动分组",
+      "outbounds": [
+        "📶优选",
+        "备用",
+        "direct"
+      ],
+      "default": "📶优选"
+    },
+    {
+      "type": "selector",
+      "tag": "📶优选",
+      "outbounds": [
+        "★FAST UAE 2.5M",
+        "意大利 339K #8",
+        "IT-54 202.50.253.99",
+        "意大利 376K #2",
+        "IT-48 202.50.253.36",
+        "意大利 361K #7",
+        "意大利 334K #5",
+        "NEW-p5652",
+        "意大利 379K #1",
+        "NEW-p2422",
+        "NEW-p0042",
+        "NEW-p2380",
+        "★2 美国 743K",
+        "★4 美国 668K",
+        "★8 瑞典 386K",
+        "★9 香港 336K",
+        "意大利 357K #3",
+        "意大利 349K #4",
+        "NEW-p8444",
+        "NEW-p2426",
+        "NEW-p8469",
+        "NEW-p9273",
+        "NEW-p8377",
+        "NEW-p6089",
+        "NEW-p1067",
+        "NEW-p10621"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "备用",
+      "outbounds": [
+        "direct"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "⚡自动",
+      "outbounds": [
+        "★FAST UAE 2.5M",
+        "意大利 339K #8",
+        "IT-54 202.50.253.99",
+        "意大利 376K #2",
+        "IT-48 202.50.253.36",
+        "意大利 361K #7",
+        "意大利 334K #5",
+        "NEW-p5652",
+        "意大利 379K #1",
+        "NEW-p2422",
+        "NEW-p0042",
+        "NEW-p2380",
+        "★2 美国 743K",
+        "★4 美国 668K",
+        "★8 瑞典 386K",
+        "★9 香港 336K",
+        "意大利 357K #3",
+        "意大利 349K #4",
+        "NEW-p8444",
+        "NEW-p2426",
+        "NEW-p8469",
+        "NEW-p9273",
+        "NEW-p8377",
+        "NEW-p6089",
+        "NEW-p1067",
+        "NEW-p10621"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "60s",
+      "tolerance": 100,
+      "idle_timeout": "30m",
+      "interrupt_exist_connections": true
+    },
+    {
+      "type": "urltest",
+      "tag": "⚡自动·CF",
+      "outbounds": [
+        "★FAST UAE 2.5M",
+        "意大利 339K #8",
+        "IT-54 202.50.253.99",
+        "意大利 376K #2",
+        "IT-48 202.50.253.36",
+        "意大利 361K #7",
+        "意大利 334K #5",
+        "NEW-p5652",
+        "意大利 379K #1",
+        "NEW-p2422",
+        "NEW-p0042",
+        "NEW-p2380",
+        "★2 美国 743K",
+        "★4 美国 668K",
+        "★8 瑞典 386K",
+        "★9 香港 336K",
+        "意大利 357K #3",
+        "意大利 349K #4",
+        "NEW-p8444",
+        "NEW-p2426",
+        "NEW-p8469",
+        "NEW-p9273",
+        "NEW-p8377",
+        "NEW-p6089",
+        "NEW-p1067",
+        "NEW-p10621"
+      ],
+      "url": "https://cp.cloudflare.com/generate_204",
+      "interval": "60s",
+      "tolerance": 100,
+      "idle_timeout": "30m",
+      "interrupt_exist_connections": true
+    },
+    {
+      "type": "selector",
+      "tag": "⚡自动·聚合",
+      "outbounds": [
+        "⚡自动",
+        "⚡自动·CF"
+      ],
+      "default": "⚡自动"
+    },
+    {
+      "type": "hysteria2",
+      "tag": "★FAST UAE 2.5M",
+      "server": "128.254.186.146",
+      "server_port": 13337,
+      "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+      "up_mbps": 100,
+      "down_mbps": 500,
+      "tls": {
+        "enabled": true,
+        "server_name": "mother-earth.fyi",
+        "insecure": false
+      },
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "意大利 339K #8",
+      "server": "202.50.253.72",
+      "server_port": 19999,
+      "type": "shadowsocks",
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "udp_fragment": true,
+      "tcp_fast_open": true,
+      "tcp_multi_path": true,
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "IT-54 202.50.253.99",
+      "server": "202.50.253.99",
+      "server_port": 19999,
+      "type": "shadowsocks",
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "udp_fragment": true,
+      "tcp_fast_open": true,
+      "tcp_multi_path": true,
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "意大利 376K #2",
+      "server": "202.50.253.54",
+      "server_port": 19999,
+      "type": "shadowsocks",
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "udp_fragment": true,
+      "tcp_fast_open": true,
+      "tcp_multi_path": true,
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "IT-48 202.50.253.36",
+      "server": "202.50.253.36",
+      "server_port": 19999,
+      "type": "shadowsocks",
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "udp_fragment": true,
+      "tcp_fast_open": true,
+      "tcp_multi_path": true,
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "意大利 361K #7",
+      "server": "202.50.253.63",
+      "server_port": 19999,
+      "type": "shadowsocks",
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "udp_fragment": true,
+      "tcp_fast_open": true,
+      "tcp_multi_path": true,
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "意大利 334K #5",
+      "server": "202.50.253.45",
+      "server_port": 19999,
+      "type": "shadowsocks",
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "udp_fragment": true,
+      "tcp_fast_open": true,
+      "tcp_multi_path": true,
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "NEW-p5652",
+      "server": "103.88.243.142",
+      "server_port": 11592,
+      "type": "hysteria2",
+      "password": "41edb44c8e",
+      "tls": {
+        "enabled": true,
+        "insecure": true,
+        "server_name": "srv-17e124.21freedom.net"
+      },
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "意大利 379K #1",
+      "server": "202.50.253.81",
+      "server_port": 19999,
+      "type": "shadowsocks",
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "udp_fragment": true,
+      "tcp_fast_open": true,
+      "tcp_multi_path": true,
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "NEW-p2422",
+      "server": "rtifgjdr.df6h451rh.xin",
+      "server_port": 443,
+      "type": "anytls",
+      "password": "2902c46c8493",
+      "tls": {
+        "enabled": true,
+        "insecure": true,
+        "server_name": "docs.microsoft.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "NEW-p0042",
+      "server": "199.102.217.41",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "eafa9bd1-1cad-4815-9cdf-6a44b30f18d6",
+      "tls": {
+        "enabled": true,
+        "insecure": true,
+        "server_name": "www.microsoft.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {}
+      },
+      "multiplex": {
+        "enabled": true,
+        "protocol": "smux",
+        "max_streams": 12,
+        "padding": true
+      },
+      "tcp_fast_open": true,
+      "tcp_multi_path": true,
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "NEW-p2380",
+      "server": "202.50.253.90",
+      "server_port": 19999,
+      "type": "shadowsocks",
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "udp_fragment": true,
+      "tcp_fast_open": true,
+      "tcp_multi_path": true,
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "★2 美国 743K",
+      "server": "38.6.222.132",
+      "server_port": 11008,
+      "type": "hysteria2",
+      "password": "dongtaiwang.com",
+      "tls": {
+        "enabled": true,
+        "insecure": true,
+        "server_name": "bing.com",
+        "alpn": [
+          "h3"
+        ]
+      },
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "★4 美国 668K",
+      "server": "38.6.222.131",
+      "server_port": 11008,
+      "type": "hysteria2",
+      "password": "dongtaiwang.com",
+      "tls": {
+        "enabled": true,
+        "insecure": true,
+        "server_name": "bing.com",
+        "alpn": [
+          "h3"
+        ]
+      },
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "★8 瑞典 386K",
+      "server": "196.196.148.227",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "2d0e52a0-2600-46a2-9b98-14ac868ce341",
+      "tls": {
+        "enabled": true,
+        "server_name": "6d0d3ct.se5.h1clayd.shop",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k",
+          "short_id": "5d790b096b251cd7"
+        }
+      },
+      "multiplex": {
+        "enabled": true,
+        "protocol": "smux",
+        "max_streams": 12,
+        "padding": true
+      },
+      "tcp_fast_open": true,
+      "tcp_multi_path": true,
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "★9 香港 336K",
+      "server": "5641sdds.df6h451rh.xin",
+      "server_port": 443,
+      "type": "anytls",
+      "password": "0324fbc29561",
+      "tls": {
+        "enabled": true,
+        "insecure": true,
+        "server_name": "images.ctfassets.net",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "意大利 357K #3",
+      "server": "202.50.253.27",
+      "server_port": 19999,
+      "type": "shadowsocks",
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "udp_fragment": true,
+      "tcp_fast_open": true,
+      "tcp_multi_path": true,
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "意大利 349K #4",
+      "server": "202.50.253.18",
+      "server_port": 19999,
+      "type": "shadowsocks",
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "udp_fragment": true,
+      "tcp_fast_open": true,
+      "tcp_multi_path": true,
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "NEW-p8444",
+      "server": "194.113.106.211",
+      "server_port": 20115,
+      "type": "vless",
+      "uuid": "9900b5a6-b584-433b-80f9-6fb63cf28a1d",
+      "tls": {
+        "enabled": true,
+        "insecure": true,
+        "server_name": "multilocation.voskvpn.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2"
+        ]
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "vosk-grpc"
+      },
+      "multiplex": {
+        "enabled": true,
+        "protocol": "smux",
+        "max_streams": 12,
+        "padding": true
+      },
+      "tcp_fast_open": true,
+      "tcp_multi_path": true,
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "NEW-p2426",
+      "server": "196.196.148.85",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839",
+      "tls": {
+        "enabled": true,
+        "server_name": "5d0319t.nl7.h1clayd.click",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs",
+          "short_id": "361d0dd59c70516f"
+        }
+      },
+      "multiplex": {
+        "enabled": true,
+        "protocol": "smux",
+        "max_streams": 12,
+        "padding": true
+      },
+      "tcp_fast_open": true,
+      "tcp_multi_path": true,
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "NEW-p8469",
+      "server": "153.56.230.6",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839",
+      "tls": {
+        "enabled": true,
+        "server_name": "0592efg.us8.h1clayd.click",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "cO3wYHISTeorXcM8ffaDCDdqZ-olBQL-GyZqb-W7rTk",
+          "short_id": "bd8f712209a9c283"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "99f2107b03f8"
+      },
+      "multiplex": {
+        "enabled": true,
+        "protocol": "smux",
+        "max_streams": 12,
+        "padding": true
+      },
+      "tcp_fast_open": true,
+      "tcp_multi_path": true,
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "NEW-p9273",
+      "server": "196.242.10.27",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "2d6b68d0-8376-4338-8225-db1c8226a6eb",
+      "tls": {
+        "enabled": true,
+        "server_name": "8d3887t.nl25.h1clayd.shop",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM",
+          "short_id": "3c32e1d148f1b29c"
+        }
+      },
+      "multiplex": {
+        "enabled": true,
+        "protocol": "smux",
+        "max_streams": 12,
+        "padding": true
+      },
+      "tcp_fast_open": true,
+      "tcp_multi_path": true,
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "NEW-p8377",
+      "server": "185.177.73.146",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "d5e99617-9ced-4ce6-b245-b29fbde535da",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.apple.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "1lERL4boE60Mi0KCBiv-awcVb46_n_n1ksO7wSZhPGg",
+          "short_id": "288eaa92"
+        }
+      },
+      "tcp_fast_open": true,
+      "tcp_multi_path": true,
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "NEW-p6089",
+      "server": "104.25.0.1",
+      "server_port": 443,
+      "type": "vmess",
+      "uuid": "6a89a215-22bf-4bd7-9642-b95b2e09583a",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "insecure": true,
+        "server_name": "guanwang.awsno.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/hls/cctv5phd.m3u8",
+        "headers": {
+          "Host": "guanwang.awsno.com"
+        }
+      },
+      "multiplex": {
+        "enabled": true,
+        "protocol": "smux",
+        "max_streams": 12,
+        "padding": true
+      },
+      "udp_fragment": true,
+      "tcp_fast_open": true,
+      "tcp_multi_path": true,
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "NEW-p1067",
+      "server": "tt.hysenvedio.top",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "3fa19440-0e1f-468d-ba4b-fcc5f08d4573",
+      "tls": {
+        "enabled": true,
+        "insecure": true,
+        "server_name": "tt.hysenvedio.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "multiplex": {
+        "enabled": true,
+        "protocol": "smux",
+        "max_streams": 12,
+        "padding": true
+      },
+      "tcp_fast_open": true,
+      "tcp_multi_path": true,
+      "connect_timeout": "10s"
+    },
+    {
+      "tag": "NEW-p10621",
+      "server": "199.195.254.136",
+      "server_port": 27393,
+      "type": "vless",
+      "uuid": "a3d18bab-1760-4002-8d81-41cb3b9fa77a",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.apple.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "QNCSQOamj8nmYHLUNfsQ9ZhwexU5eGUW3TiNGzCxl3w",
+          "short_id": "a827c5c49e9bcf48"
+        }
+      },
+      "multiplex": {
+        "enabled": true,
+        "protocol": "smux",
+        "max_streams": 12,
+        "padding": true
+      },
+      "tcp_fast_open": true,
+      "tcp_multi_path": true,
+      "connect_timeout": "10s"
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "action": "sniff"
+      },
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
+      },
+      {
+        "ip_cidr": [
+          "127.0.0.0/8",
+          "10.0.0.0/8",
+          "172.16.0.0/12",
+          "192.168.0.0/16"
+        ],
+        "action": "route",
+        "outbound": "direct"
+      }
+    ],
+    "final": "PROXY",
+    "auto_detect_interface": true,
+    "default_domain_resolver": "dns-cn"
+  },
+  "endpoints": [
+    {
+      "type": "wireguard",
+      "tag": "★WARP LAX 1.2M",
+      "mtu": 1120,
+      "address": [
+        "172.16.0.2/32",
+        "2606:4700:110:89f3:99b4:a6a6:b8ea:95fe/128"
+      ],
+      "private_key": "l+JZ8L0kXotvcmsYsvhrCbg7nIzfB3BkT04zXbhbvKg=",
+      "peers": [
+        {
+          "address": "162.159.192.8",
+          "port": 2408,
+          "public_key": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
+          "allowed_ips": [
+            "0.0.0.0/0",
+            "::/0"
+          ],
+          "reserved": [
+            181,
+            74,
+            107
+          ],
+          "persistent_keepalive_interval": 25
+        }
+      ]
+    }
+  ]
+}
