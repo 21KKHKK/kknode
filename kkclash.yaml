@@ -1,0 +1,265 @@
+# 手机订阅 · mihomo / Clash Verge / OneBox / ClashMeta / Stash
+# 共 16 个节点（★FAST UAE 2.5M 为实测最快，默认首选）
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+find-process-mode: 'off'
+
+profile:
+  store-selected: true
+  store-fake-ip: false
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: redir-host
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  proxy-server-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  fallback:
+    - 'https://1.1.1.1/dns-query#PROXY'
+    - 'https://8.8.8.8/dns-query#PROXY'
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    domain:
+      - '+.youtube.com'
+      - '+.googlevideo.com'
+      - '+.google.com'
+      - '+.github.com'
+      - '+.openai.com'
+      - '+.chatgpt.com'
+
+proxies:
+- type: 'hysteria2'
+  name: '★FAST UAE 2.5M'
+  server: '128.254.186.146'
+  port: 13337
+  password: '900c8c92-1979-4c7c-8f2f-63e87d53d8fe'
+  sni: 'mother-earth.fyi'
+  skip-cert-verify: false
+  up: '100'
+  down: '500'
+  alpn:
+
+  fast-open: true
+
+- type: 'hysteria'
+  name: '★2 美国 743K'
+  server: '38.6.222.132'
+  port: 11008
+  password: 'dongtaiwang.com'
+  tls: true
+  servername: 'bing.com'
+  sni: 'bing.com'
+  skip-cert-verify: true
+  alpn:
+
+  up: '11'
+  down: '55'
+  auth-str: 'dongtaiwang.com'
+
+- type: 'hysteria'
+  name: '★4 美国 668K'
+  server: '38.6.222.131'
+  port: 11008
+  password: 'dongtaiwang.com'
+  tls: true
+  servername: 'bing.com'
+  sni: 'bing.com'
+  skip-cert-verify: true
+  alpn:
+
+  up: '11'
+  down: '55'
+  auth-str: 'dongtaiwang.com'
+
+- type: 'vless'
+  server: '196.196.148.227'
+  port: 443
+  udp: true
+  uuid: '2d0e52a0-2600-46a2-9b98-14ac868ce341'
+  tls: true
+  servername: '6d0d3ct.se5.h1clayd.shop'
+  client-fingerprint: 'firefox'
+  reality-opts:
+    public-key: 'N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k'
+    short-id: '5d790b096b251cd7'
+  name: '★8 瑞典 386K'
+
+- type: 'anytls'
+  name: '★9 香港 336K'
+  server: '5641sdds.df6h451rh.xin'
+  port: 443
+  password: '0324fbc29561'
+  tls: true
+  servername: 'images.ctfassets.net'
+  sni: 'images.ctfassets.net'
+  skip-cert-verify: true
+  client-fingerprint: 'chrome'
+
+- name: '★12 瑞典 248K'
+  server: '196.196.148.227'
+  port: 443
+  type: 'vless'
+  uuid: '2d0e52a0-2600-46a2-9b98-14ac868ce341'
+  tls: true
+  reality-opts:
+    public-key: 'N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k'
+    short-id: '5d790b096b251cd7'
+  servername: '6d0d3ct.se5.h1clayd.shop'
+  client-fingerprint: 'firefox'
+  network: 'tcp'
+  udp: true
+
+- cipher: 'aes-256-gcm'
+  name: '意大利 379K #1'
+  password: 'ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4='
+  port: 19999
+  server: '202.50.253.81'
+  type: 'ss'
+  udp: true
+
+- cipher: 'aes-256-gcm'
+  name: '意大利 376K #2'
+  password: 'ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4='
+  port: 19999
+  server: '202.50.253.54'
+  type: 'ss'
+
+- type: 'ss'
+  name: '意大利 357K #3'
+  server: '202.50.253.27'
+  port: 19999
+  password: 'ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4='
+  cipher: 'aes-256-gcm'
+  tls: false
+  skip-cert-verify: false
+
+- type: 'ss'
+  name: '意大利 349K #4'
+  server: '202.50.253.18'
+  port: 19999
+  password: 'ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4='
+  cipher: 'aes-256-gcm'
+  udp: true
+  tls: false
+  skip-cert-verify: false
+
+- type: 'ss'
+  name: '意大利 334K #5'
+  server: '202.50.253.45'
+  port: 19999
+  password: 'ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4='
+  cipher: 'aes-256-gcm'
+  udp: true
+  tls: false
+  skip-cert-verify: false
+
+- type: 'ss'
+  name: '意大利 285K #6'
+  server: '202.50.253.27'
+  port: 19999
+  password: 'ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4='
+  cipher: 'aes-256-gcm'
+  udp: true
+  tls: false
+  skip-cert-verify: false
+
+- type: 'ss'
+  name: '意大利 361K #7'
+  server: '202.50.253.63'
+  port: 19999
+  password: 'ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4='
+  cipher: 'aes-256-gcm'
+  udp: true
+  tls: false
+  skip-cert-verify: false
+
+- type: 'ss'
+  name: '意大利 339K #8'
+  server: '202.50.253.72'
+  port: 19999
+  password: 'ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4='
+  cipher: 'aes-256-gcm'
+  udp: true
+  tls: false
+  skip-cert-verify: false
+
+- name: 'IT-54 202.50.253.99'
+  type: 'ss'
+  server: '202.50.253.99'
+  port: 19999
+  cipher: 'aes-256-gcm'
+  password: 'ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4='
+  udp: true
+
+- name: 'IT-48 202.50.253.36'
+  type: 'ss'
+  server: '202.50.253.36'
+  port: 19999
+  cipher: 'aes-256-gcm'
+  password: 'ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4='
+  udp: true
+
+proxy-groups:
+  - name: 'PROXY'
+    type: select
+    proxies:
+      - '★FAST UAE 2.5M'
+      - '★2 美国 743K'
+      - '★4 美国 668K'
+      - '★8 瑞典 386K'
+      - '★9 香港 336K'
+      - '★12 瑞典 248K'
+      - '意大利 379K #1'
+      - '意大利 376K #2'
+      - '意大利 357K #3'
+      - '意大利 349K #4'
+      - '意大利 334K #5'
+      - '意大利 285K #6'
+      - '意大利 361K #7'
+      - '意大利 339K #8'
+      - 'IT-54 202.50.253.99'
+      - 'IT-48 202.50.253.36'
+      - 'AUTO'
+      - 'DIRECT'
+
+  - name: 'AUTO'
+    type: url-test
+    url: 'https://www.gstatic.com/generate_204'
+    interval: 120
+    tolerance: 100
+    lazy: false
+    proxies:
+      - '★FAST UAE 2.5M'
+      - '★2 美国 743K'
+      - '★4 美国 668K'
+      - '★8 瑞典 386K'
+      - '★9 香港 336K'
+      - '★12 瑞典 248K'
+      - '意大利 379K #1'
+      - '意大利 376K #2'
+      - '意大利 357K #3'
+      - '意大利 349K #4'
+      - '意大利 334K #5'
+      - '意大利 285K #6'
+      - '意大利 361K #7'
+      - '意大利 339K #8'
+      - 'IT-54 202.50.253.99'
+      - 'IT-48 202.50.253.36'
+
+rules:
+  - GEOIP,LAN,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,PROXY
