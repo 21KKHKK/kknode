@@ -39,17 +39,20 @@
       "tag": "PROXY",
       "outbounds": [
         "AUTO",
-        "AUTO-FAST",
-        "LOW-LATENCY",
-        "NEW-p0042",
-        "★4 美国 668K",
-        "NEW-p2380",
-        "IT-48 202.50.253.36",
-        "★9 香港 336K",
-        "★8 瑞典 386K",
-        "NEW-p2422",
-        "NEW-p2426",
+        "FAST3",
+        "TOP-YT",
         "★2 美国 743K",
+        "NEW-p5652",
+        "★4 美国 668K",
+        "意大利 361K #7",
+        "NEW-p8444",
+        "NEW-p2422",
+        "意大利 379K #1",
+        "NEW-p8377",
+        "NEW-p9273",
+        "意大利 376K #2",
+        "意大利 339K #8",
+        "意大利 349K #4",
         "direct"
       ],
       "default": "AUTO"
@@ -58,15 +61,18 @@
       "type": "urltest",
       "tag": "AUTO",
       "outbounds": [
-        "NEW-p0042",
+        "★2 美国 743K",
+        "NEW-p5652",
         "★4 美国 668K",
-        "NEW-p2380",
-        "IT-48 202.50.253.36",
-        "★9 香港 336K",
-        "★8 瑞典 386K",
+        "意大利 361K #7",
+        "NEW-p8444",
         "NEW-p2422",
-        "NEW-p2426",
-        "★2 美国 743K"
+        "意大利 379K #1",
+        "NEW-p8377",
+        "NEW-p9273",
+        "意大利 376K #2",
+        "意大利 339K #8",
+        "意大利 349K #4"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "2m",
@@ -74,54 +80,56 @@
     },
     {
       "type": "urltest",
-      "tag": "AUTO-FAST",
+      "tag": "FAST3",
       "outbounds": [
-        "NEW-p0042",
-        "NEW-p2380",
-        "IT-48 202.50.253.36",
-        "★9 香港 336K",
+        "★2 美国 743K",
+        "NEW-p5652",
         "★4 美国 668K"
       ],
       "url": "https://www.gstatic.com/generate_204",
-      "interval": "2m",
-      "tolerance": 60
-    },
-    {
-      "type": "urltest",
-      "tag": "LOW-LATENCY",
-      "outbounds": [
-        "NEW-p0042",
-        "NEW-p2380"
-      ],
-      "url": "https://www.gstatic.com/generate_204",
-      "interval": "2m",
+      "interval": "1m",
       "tolerance": 40
     },
     {
-      "tag": "NEW-p0042",
-      "server": "199.102.217.41",
-      "server_port": 443,
-      "type": "vless",
-      "uuid": "eafa9bd1-1cad-4815-9cdf-6a44b30f18d6",
+      "type": "urltest",
+      "tag": "TOP-YT",
+      "outbounds": [
+        "★2 美国 743K",
+        "NEW-p5652",
+        "★4 美国 668K",
+        "意大利 361K #7",
+        "NEW-p8444",
+        "NEW-p2422"
+      ],
+      "url": "https://www.youtube.com/",
+      "interval": "2m",
+      "tolerance": 80
+    },
+    {
+      "tag": "★2 美国 743K",
+      "server": "38.6.222.132",
+      "server_port": 11008,
+      "type": "hysteria2",
+      "password": "dongtaiwang.com",
       "tls": {
         "enabled": true,
         "insecure": true,
-        "server_name": "www.microsoft.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/",
-        "headers": {}
-      },
-      "multiplex": {
+        "server_name": "bing.com",
+        "alpn": [
+          "h3"
+        ]
+      }
+    },
+    {
+      "tag": "NEW-p5652",
+      "server": "103.88.243.142",
+      "server_port": 11592,
+      "type": "hysteria2",
+      "password": "41edb44c8e",
+      "tls": {
         "enabled": true,
-        "protocol": "smux",
-        "max_streams": 8,
-        "padding": true
+        "insecure": true,
+        "server_name": "srv-17e124.21freedom.net"
       }
     },
     {
@@ -140,55 +148,40 @@
       }
     },
     {
-      "tag": "NEW-p2380",
-      "server": "202.50.253.90",
+      "tag": "意大利 361K #7",
+      "server": "202.50.253.63",
       "server_port": 19999,
       "type": "shadowsocks",
       "method": "aes-256-gcm",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     },
     {
-      "tag": "IT-48 202.50.253.36",
-      "server": "202.50.253.36",
-      "server_port": 19999,
-      "type": "shadowsocks",
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-    },
-    {
-      "tag": "★9 香港 336K",
-      "server": "5641sdds.df6h451rh.xin",
-      "server_port": 443,
-      "type": "anytls",
-      "password": "0324fbc29561",
+      "tag": "NEW-p8444",
+      "server": "194.113.106.211",
+      "server_port": 20115,
+      "type": "vless",
+      "uuid": "9900b5a6-b584-433b-80f9-6fb63cf28a1d",
       "tls": {
         "enabled": true,
         "insecure": true,
-        "server_name": "images.ctfassets.net",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "tag": "★8 瑞典 386K",
-      "server": "196.196.148.227",
-      "server_port": 443,
-      "type": "vless",
-      "uuid": "2d0e52a0-2600-46a2-9b98-14ac868ce341",
-      "tls": {
-        "enabled": true,
-        "server_name": "6d0d3ct.se5.h1clayd.shop",
+        "server_name": "multilocation.voskvpn.ru",
         "utls": {
           "enabled": true,
           "fingerprint": "firefox"
         },
-        "reality": {
-          "enabled": true,
-          "public_key": "N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k",
-          "short_id": "5d790b096b251cd7"
-        }
+        "alpn": [
+          "h2"
+        ]
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "vosk-grpc"
+      },
+      "multiplex": {
+        "enabled": true,
+        "protocol": "smux",
+        "max_streams": 8,
+        "padding": true
       }
     },
     {
@@ -204,39 +197,77 @@
       }
     },
     {
-      "tag": "NEW-p2426",
-      "server": "196.196.148.85",
+      "tag": "意大利 379K #1",
+      "server": "202.50.253.81",
+      "server_port": 19999,
+      "type": "shadowsocks",
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "tag": "NEW-p8377",
+      "server": "185.177.73.146",
       "server_port": 443,
       "type": "vless",
-      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839",
+      "uuid": "d5e99617-9ced-4ce6-b245-b29fbde535da",
+      "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "5d0319t.nl7.h1clayd.click",
+        "server_name": "www.apple.com",
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
+          "fingerprint": "chrome"
         },
         "reality": {
           "enabled": true,
-          "public_key": "l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs",
-          "short_id": "361d0dd59c70516f"
+          "public_key": "1lERL4boE60Mi0KCBiv-awcVb46_n_n1ksO7wSZhPGg",
+          "short_id": "288eaa92"
         }
       }
     },
     {
-      "tag": "★2 美国 743K",
-      "server": "38.6.222.132",
-      "server_port": 11008,
-      "type": "hysteria2",
-      "password": "dongtaiwang.com",
+      "tag": "NEW-p9273",
+      "server": "196.242.10.27",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "2d6b68d0-8376-4338-8225-db1c8226a6eb",
       "tls": {
         "enabled": true,
-        "insecure": true,
-        "server_name": "bing.com",
-        "alpn": [
-          "h3"
-        ]
+        "server_name": "8d3887t.nl25.h1clayd.shop",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM",
+          "short_id": "3c32e1d148f1b29c"
+        }
       }
+    },
+    {
+      "tag": "意大利 376K #2",
+      "server": "202.50.253.54",
+      "server_port": 19999,
+      "type": "shadowsocks",
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "tag": "意大利 339K #8",
+      "server": "202.50.253.72",
+      "server_port": 19999,
+      "type": "shadowsocks",
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "tag": "意大利 349K #4",
+      "server": "202.50.253.18",
+      "server_port": 19999,
+      "type": "shadowsocks",
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     },
     {
       "type": "direct",
