@@ -85,9 +85,10 @@
       "type": "selector",
       "tag": "PROXY",
       "outbounds": [
-        "⚡自动·聚合",
         "📶优选",
+        "⚡自动·聚合",
         "手动分组",
+        "🛰自建WARP",
         "备用",
         "direct"
       ],
@@ -98,6 +99,7 @@
       "tag": "手动分组",
       "outbounds": [
         "📶优选",
+        "🛰自建WARP",
         "备用",
         "direct"
       ],
@@ -733,6 +735,14 @@
       "tcp_fast_open": true,
       "tcp_multi_path": true,
       "connect_timeout": "10s"
+    },
+    {
+      "type": "selector",
+      "tag": "🛰自建WARP",
+      "outbounds": [
+        "★WARP LAX 1.2M"
+      ],
+      "default": "★WARP LAX 1.2M"
     },
     {
       "type": "direct",
