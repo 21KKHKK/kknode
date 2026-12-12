@@ -1,0 +1,246 @@
+{
+ "log": {
+  "level": "error"
+ },
+ "inbounds": [
+  {
+   "type": "mixed",
+   "tag": "mixed-in",
+   "listen": "127.0.0.1",
+   "listen_port": 2080
+  }
+ ],
+ "outbounds": [
+  {
+   "type": "hysteria2",
+   "tag": "★AE01 172",
+   "server": "128.254.186.172",
+   "server_port": 13337,
+   "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+   "up_mbps": 100,
+   "down_mbps": 500,
+   "tls": {
+    "enabled": true,
+    "server_name": "mother-earth.fyi",
+    "insecure": false,
+    "alpn": [
+     "h3"
+    ]
+   }
+  },
+  {
+   "type": "hysteria2",
+   "tag": "★AE02 182",
+   "server": "128.254.186.182",
+   "server_port": 13337,
+   "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+   "up_mbps": 100,
+   "down_mbps": 500,
+   "tls": {
+    "enabled": true,
+    "server_name": "mother-earth.fyi",
+    "insecure": false,
+    "alpn": [
+     "h3"
+    ]
+   }
+  },
+  {
+   "type": "hysteria2",
+   "tag": "★AE03 099",
+   "server": "128.254.186.99",
+   "server_port": 13337,
+   "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+   "up_mbps": 100,
+   "down_mbps": 500,
+   "tls": {
+    "enabled": true,
+    "server_name": "mother-earth.fyi",
+    "insecure": false,
+    "alpn": [
+     "h3"
+    ]
+   }
+  },
+  {
+   "type": "hysteria2",
+   "tag": "★AE04 029",
+   "server": "128.254.186.29",
+   "server_port": 13337,
+   "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+   "up_mbps": 100,
+   "down_mbps": 500,
+   "tls": {
+    "enabled": true,
+    "server_name": "mother-earth.fyi",
+    "insecure": false,
+    "alpn": [
+     "h3"
+    ]
+   }
+  },
+  {
+   "type": "hysteria2",
+   "tag": "★AE05 207",
+   "server": "128.254.186.207",
+   "server_port": 13337,
+   "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+   "up_mbps": 100,
+   "down_mbps": 500,
+   "tls": {
+    "enabled": true,
+    "server_name": "mother-earth.fyi",
+    "insecure": false,
+    "alpn": [
+     "h3"
+    ]
+   }
+  },
+  {
+   "type": "hysteria2",
+   "tag": "★AE06 184",
+   "server": "128.254.186.184",
+   "server_port": 13337,
+   "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+   "up_mbps": 100,
+   "down_mbps": 500,
+   "tls": {
+    "enabled": true,
+    "server_name": "mother-earth.fyi",
+    "insecure": false,
+    "alpn": [
+     "h3"
+    ]
+   }
+  },
+  {
+   "type": "hysteria2",
+   "tag": "★AE07 036",
+   "server": "128.254.186.36",
+   "server_port": 13337,
+   "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+   "up_mbps": 100,
+   "down_mbps": 500,
+   "tls": {
+    "enabled": true,
+    "server_name": "mother-earth.fyi",
+    "insecure": false,
+    "alpn": [
+     "h3"
+    ]
+   }
+  },
+  {
+   "type": "hysteria2",
+   "tag": "★AE08 115",
+   "server": "128.254.186.115",
+   "server_port": 13337,
+   "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+   "up_mbps": 100,
+   "down_mbps": 500,
+   "tls": {
+    "enabled": true,
+    "server_name": "mother-earth.fyi",
+    "insecure": false,
+    "alpn": [
+     "h3"
+    ]
+   }
+  },
+  {
+   "type": "hysteria2",
+   "tag": "★AE09 041",
+   "server": "128.254.186.41",
+   "server_port": 13337,
+   "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+   "up_mbps": 100,
+   "down_mbps": 500,
+   "tls": {
+    "enabled": true,
+    "server_name": "mother-earth.fyi",
+    "insecure": false,
+    "alpn": [
+     "h3"
+    ]
+   }
+  },
+  {
+   "type": "hysteria2",
+   "tag": "★AE10 217",
+   "server": "128.254.186.217",
+   "server_port": 13337,
+   "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+   "up_mbps": 100,
+   "down_mbps": 500,
+   "tls": {
+    "enabled": true,
+    "server_name": "mother-earth.fyi",
+    "insecure": false,
+    "alpn": [
+     "h3"
+    ]
+   }
+  },
+  {
+   "type": "hysteria2",
+   "tag": "★AE11 118",
+   "server": "128.254.186.118",
+   "server_port": 13337,
+   "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+   "up_mbps": 100,
+   "down_mbps": 500,
+   "tls": {
+    "enabled": true,
+    "server_name": "mother-earth.fyi",
+    "insecure": false,
+    "alpn": [
+     "h3"
+    ]
+   }
+  },
+  {
+   "type": "selector",
+   "tag": "PROXY",
+   "outbounds": [
+    "★AE01 172",
+    "★AE02 182",
+    "★AE03 099",
+    "★AE04 029",
+    "★AE05 207",
+    "★AE06 184",
+    "★AE07 036",
+    "★AE08 115",
+    "★AE09 041",
+    "★AE10 217",
+    "★AE11 118"
+   ],
+   "default": "★AE01 172"
+  },
+  {
+   "type": "urltest",
+   "tag": "AUTO",
+   "outbounds": [
+    "★AE01 172",
+    "★AE02 182",
+    "★AE03 099",
+    "★AE04 029",
+    "★AE05 207",
+    "★AE06 184",
+    "★AE07 036",
+    "★AE08 115",
+    "★AE09 041",
+    "★AE10 217",
+    "★AE11 118"
+   ],
+   "url": "https://www.gstatic.com/generate_204",
+   "interval": "25s"
+  },
+  {
+   "type": "direct",
+   "tag": "direct"
+  }
+ ],
+ "route": {
+  "final": "PROXY"
+ }
+}
