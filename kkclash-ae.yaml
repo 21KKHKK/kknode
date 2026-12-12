@@ -1,5 +1,5 @@
 # 手机订阅 · mihomo / Clash Verge / OneBox / ClashMeta / Stash
-# 共 27 个节点（★FAST UAE 2.5M 为实测最快，默认首选）
+# 共 28 个节点（★FAST UAE 2.5M 为实测最快，默认首选）
 mixed-port: 7890
 allow-lan: false
 mode: rule
@@ -355,6 +355,18 @@ proxies:
   password: 'ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4='
   udp: true
 
+- type: 'wireguard'
+  name: 'WARP LAX 备胎'
+  server: '162.159.192.8'
+  port: 2408
+  ip: '172.16.0.2'
+  mtu: '1120'
+  private-key: 'l+JZ8L0kXotvcmsYsvhrCbg7nIzfB3BkT04zXbhbvKg='
+  peer-public-key: 'bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo='
+  reserved:
+
+  udp: true
+
 proxy-groups:
   - name: 'PROXY'
     type: select
@@ -386,6 +398,7 @@ proxy-groups:
       - '意大利 339K #8'
       - 'IT-54 202.50.253.99'
       - 'IT-48 202.50.253.36'
+      - 'WARP LAX 备胎'
       - 'AUTO'
       - 'DIRECT'
 
@@ -423,6 +436,7 @@ proxy-groups:
       - '意大利 339K #8'
       - 'IT-54 202.50.253.99'
       - 'IT-48 202.50.253.36'
+      - 'WARP LAX 备胎'
 
 rules:
   - GEOIP,LAN,DIRECT
