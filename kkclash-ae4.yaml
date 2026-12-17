@@ -1,0 +1,160 @@
+mixed-port: 7890
+allow-lan: true
+mode: rule
+log-level: warning
+proxies:
+  - name: '★AE03 099'
+    type: hysteria2
+    server: 128.254.186.99
+    port: 13337
+    password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+    sni: mother-earth.fyi
+    skip-cert-verify: true
+    up: '100'
+    down: '500'
+    alpn:
+      - h3
+  - name: '★AE01 172'
+    type: hysteria2
+    server: 128.254.186.172
+    port: 13337
+    password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+    sni: mother-earth.fyi
+    skip-cert-verify: true
+    up: '100'
+    down: '500'
+    alpn:
+      - h3
+  - name: '★AE09 041'
+    type: hysteria2
+    server: 128.254.186.41
+    port: 13337
+    password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+    sni: mother-earth.fyi
+    skip-cert-verify: true
+    up: '100'
+    down: '500'
+    alpn:
+      - h3
+  - name: '★AE05 207'
+    type: hysteria2
+    server: 128.254.186.207
+    port: 13337
+    password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+    sni: mother-earth.fyi
+    skip-cert-verify: true
+    up: '100'
+    down: '500'
+    alpn:
+      - h3
+  - name: '★AE02 182'
+    type: hysteria2
+    server: 128.254.186.182
+    port: 13337
+    password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+    sni: mother-earth.fyi
+    skip-cert-verify: true
+    up: '100'
+    down: '500'
+    alpn:
+      - h3
+  - name: '★AE11 118'
+    type: hysteria2
+    server: 128.254.186.118
+    port: 13337
+    password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+    sni: mother-earth.fyi
+    skip-cert-verify: true
+    up: '100'
+    down: '500'
+    alpn:
+      - h3
+  - name: '★AE07 036'
+    type: hysteria2
+    server: 128.254.186.36
+    port: 13337
+    password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+    sni: mother-earth.fyi
+    skip-cert-verify: true
+    up: '100'
+    down: '500'
+    alpn:
+      - h3
+  - name: '★AE04 029'
+    type: hysteria2
+    server: 128.254.186.29
+    port: 13337
+    password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+    sni: mother-earth.fyi
+    skip-cert-verify: true
+    up: '100'
+    down: '500'
+    alpn:
+      - h3
+  - name: '★AE06 184'
+    type: hysteria2
+    server: 128.254.186.184
+    port: 13337
+    password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+    sni: mother-earth.fyi
+    skip-cert-verify: true
+    up: '100'
+    down: '500'
+    alpn:
+      - h3
+  - name: '★AE08 115'
+    type: hysteria2
+    server: 128.254.186.115
+    port: 13337
+    password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+    sni: mother-earth.fyi
+    skip-cert-verify: true
+    up: '100'
+    down: '500'
+    alpn:
+      - h3
+  - name: '★AE10 217'
+    type: hysteria2
+    server: 128.254.186.217
+    port: 13337
+    password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+    sni: mother-earth.fyi
+    skip-cert-verify: true
+    up: '100'
+    down: '500'
+    alpn:
+      - h3
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - '★AE03 099'
+      - '★AE01 172'
+      - '★AE09 041'
+      - '★AE05 207'
+      - '★AE02 182'
+      - '★AE11 118'
+      - '★AE07 036'
+      - '★AE04 029'
+      - '★AE06 184'
+      - '★AE08 115'
+      - '★AE10 217'
+  - name: AUTO
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 120
+    proxies:
+      - '★AE03 099'
+      - '★AE01 172'
+      - '★AE09 041'
+      - '★AE05 207'
+      - '★AE02 182'
+      - '★AE11 118'
+      - '★AE07 036'
+      - '★AE04 029'
+      - '★AE06 184'
+      - '★AE08 115'
+      - '★AE10 217'
+rules:
+  - GEOIP,CN,DIRECT
+  - MATCH,PROXY
