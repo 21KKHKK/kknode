@@ -42,16 +42,16 @@
         "TOP3",
         "NEW-p2422",
         "AT-er8",
+        "US-147-81",
+        "US-147-36",
         "★2 美国 743K",
         "NEW-p5652",
+        "US-147-90",
         "★4 美国 668K",
+        "IT-135",
         "意大利 361K #7",
         "NEW-p8444",
-        "IT-135",
         "IT-101",
-        "IT-63",
-        "IT-72",
-        "意大利 379K #1",
         "direct"
       ],
       "default": "AUTO"
@@ -62,16 +62,16 @@
       "outbounds": [
         "NEW-p2422",
         "AT-er8",
+        "US-147-81",
+        "US-147-36",
         "★2 美国 743K",
         "NEW-p5652",
+        "US-147-90",
         "★4 美国 668K",
+        "IT-135",
         "意大利 361K #7",
         "NEW-p8444",
-        "IT-135",
-        "IT-101",
-        "IT-63",
-        "IT-72",
-        "意大利 379K #1"
+        "IT-101"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "2m",
@@ -83,7 +83,7 @@
       "outbounds": [
         "NEW-p2422",
         "AT-er8",
-        "★2 美国 743K"
+        "US-147-81"
       ],
       "url": "https://www.youtube.com/",
       "interval": "1m",
@@ -114,6 +114,22 @@
       }
     },
     {
+      "tag": "US-147-81",
+      "type": "shadowsocks",
+      "server": "64.204.147.81",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "tag": "US-147-36",
+      "type": "shadowsocks",
+      "server": "64.204.147.36",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
       "tag": "★2 美国 743K",
       "server": "38.6.222.132",
       "server_port": 11008,
@@ -141,6 +157,14 @@
       }
     },
     {
+      "tag": "US-147-90",
+      "type": "shadowsocks",
+      "server": "64.204.147.90",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
       "tag": "★4 美国 668K",
       "server": "38.6.222.131",
       "server_port": 11008,
@@ -154,6 +178,14 @@
           "h3"
         ]
       }
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "IT-135",
+      "server": "202.50.253.135",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "server_port": 19999,
+      "method": "aes-256-gcm"
     },
     {
       "tag": "意大利 361K #7",
@@ -194,43 +226,11 @@
     },
     {
       "type": "shadowsocks",
-      "tag": "IT-135",
-      "server": "202.50.253.135",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
-      "server_port": 19999,
-      "method": "aes-256-gcm"
-    },
-    {
-      "type": "shadowsocks",
       "tag": "IT-101",
       "server": "202.50.253.101",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
       "server_port": 19999,
       "method": "aes-256-gcm"
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "IT-63",
-      "server": "202.50.253.63",
-      "server_port": 19999,
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
-      "method": "aes-256-gcm"
-    },
-    {
-      "type": "shadowsocks",
-      "tag": "IT-72",
-      "server": "202.50.253.72",
-      "server_port": 19999,
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
-      "method": "aes-256-gcm"
-    },
-    {
-      "tag": "意大利 379K #1",
-      "server": "202.50.253.81",
-      "server_port": 19999,
-      "type": "shadowsocks",
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
     },
     {
       "type": "direct",
