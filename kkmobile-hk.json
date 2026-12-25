@@ -14,7 +14,7 @@
     {
       "type": "anytls",
       "tag": "★HK 住宅IP 首选",
-      "server": "5641sdds.df6h451rh.xin",
+      "server": "rtifgjdr.df6h451rh.xin",
       "server_port": 443,
       "password": "0324fbc29561",
       "tls": {
@@ -124,25 +124,6 @@
   ],
   "route": {
     "auto_detect_interface": true,
-    "final": "PROXY",
-    "default_domain_resolver": "dns-cn"
-  },
-  "dns": {
-    "servers": [
-      {
-        "tag": "dns-cn",
-        "type": "udp",
-        "server": "223.5.5.5",
-        "detour": "DIRECT"
-      },
-      {
-        "tag": "dns-doh",
-        "type": "https",
-        "server": "1.1.1.1",
-        "detour": "★HK 住宅IP 首选"
-      }
-    ],
-    "final": "dns-cn",
-    "strategy": "ipv4_only"
+    "final": "PROXY"
   }
 }
