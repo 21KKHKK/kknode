@@ -1,0 +1,830 @@
+mixed-port: 7890
+allow-lan: true
+mode: rule
+log-level: info
+proxies:
+
+- type: hysteria
+  server: 137.175.82.41
+  port: 25672
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+    - h3
+  name: 美国 N03477
+- type: hysteria
+  name: 美国 N00568
+  server: 137.175.82.43
+  port: 25672
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+    - h3
+  up: '11'
+  down: '55'
+  auth-str: dongtaiwang.com
+- name: 新加坡 N00339
+  type: vless
+  server: 38.127.216.82
+  port: 443
+  uuid: 89900e62-0bb3-410e-991f-73001837294c
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: www.ubuntu.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 1lHyOfeMQnJ6e6tq75lwxCeLH6TGvjWoMP4R8zlCcBI
+    short-id: 13f0524036c12fc7
+  client-fingerprint: chrome
+- type: hysteria
+  name: 美国 N00573
+  server: 137.175.82.41
+  port: 25672
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+    - h3
+  up: '11'
+  down: '55'
+  auth-str: dongtaiwang.com
+- type: hysteria
+  server: 137.175.82.44
+  port: 25673
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+    - h3
+  name: 美国 N03480
+- type: hysteria
+  server: 137.175.82.41
+  port: 25671
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+    - h3
+  name: 美国 N03482
+- type: hysteria
+  server: 204.202.24.20
+  port: 35678
+  protocol: udp
+  up: 100 Mbps
+  down: 100 Mbps
+  auth-str: dongtaiwang.com
+  sni: www.bing.com
+  skip-cert-verify: true
+  alpn:
+    - h3
+  name: 美国 N03495
+- type: hysteria
+  server: 137.175.82.43
+  port: 25672
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+    - h3
+  name: 美国 N03487
+- type: hysteria
+  server: 204.202.24.21
+  port: 35678
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  auth-str: dongtaiwang.com
+  sni: www.bing.com
+  skip-cert-verify: true
+  alpn:
+    - h3
+  name: 美国 N03498
+- type: hysteria
+  server: 137.175.82.41
+  port: 25673
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+    - h3
+  name: 美国 N03484
+- name: 爱尔兰 N00305
+  type: ss
+  server: 52.215.204.80
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: QZ3CXqhkg4R9gPFkT/NRXEJOBR3UgF9y/o0ZYZH3ul0=
+  udp: true
+- type: hysteria
+  server: 137.175.82.41
+  port: 25674
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+    - h3
+  name: 美国 N03481
+- type: hysteria
+  name: 美国 N00575
+  server: 137.175.82.41
+  port: 45678
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+    - h3
+  up: '11'
+  down: '55'
+  auth-str: dongtaiwang.com
+- type: hysteria
+  name: 美国 N00571
+  server: 137.175.82.41
+  port: 25674
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+    - h3
+  up: '20'
+  down: '20'
+  auth-str: dongtaiwang.com
+- type: vmess
+  name: 美国 N00592
+  server: 172.67.190.164
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  cipher: auto
+  alterId: 0
+  tls: true
+  servername: guanwang.awsno.com
+  sni: guanwang.awsno.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+- name: 美国 N02107
+  password: ''
+  port: 443
+  server: 172.64.68.89
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: ''
+  udp: true
+- type: hysteria
+  name: 美国 N00572
+  server: 137.175.82.41
+  port: 25673
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+    - h3
+  up: '11'
+  down: '55'
+  auth-str: dongtaiwang.com
+- type: hysteria
+  name: 美国 N00565
+  server: 38.174.184.195
+  port: 25674
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+    - h3
+  up: '20'
+  down: '20'
+  auth-str: dongtaiwang.com
+- name: 美国 N03411
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 15.204.107.31
+  type: ss
+  udp: true
+- type: vmess
+  name: 美国 N00591
+  server: 188.114.99.137
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  cipher: auto
+  alterId: 0
+  tls: true
+  servername: guanwang.awsno.com
+  sni: guanwang.awsno.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+- name: 美国 N00827
+  password: ''
+  port: 443
+  server: 172.64.69.89
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: ''
+  udp: true
+- name: 美国 N01605
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 82.102.31.194
+  type: ss
+  udp: true
+- name: 墨西哥 N00324
+  type: vmess
+  server: 151.242.20.26
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: 美国 N02448
+  password: ''
+  port: 9002
+  server: 138.199.35.212
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+- name: 美国 N01510
+  password: 'null'
+  port: 9002
+  server: 138.199.35.198
+  skip-cert-verify: true
+  sni: 138.199.35.198
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 美国 N01803
+  password: None
+  port: 9002
+  server: 138.199.35.211
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 美国 N01485
+  password: None
+  port: 9002
+  server: 138.199.35.216
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 美国 N03157
+  password: 'null'
+  port: 9002
+  server: 138.199.35.199
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 美国 N01087
+  password: 'null'
+  port: 9002
+  server: 138.199.35.206
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 美国 N01282
+  password: 'null'
+  port: 9002
+  server: 138.199.35.202
+  skip-cert-verify: true
+  sni: 138.199.35.202
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 美国 N01858
+  password: ''
+  port: 9002
+  server: 138.199.35.207
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+- name: 新加坡 N00328
+  type: vless
+  server: specialforces.asia
+  port: 443
+  uuid: ced310d4-b55a-484a-a048-7d5151347c55
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: m.zoom.us
+- name: 美国 N02429
+  port: 9002
+  server: 138.199.35.195
+  skip-cert-verify: true
+  sni: 138.199.35.195
+  tls: true
+  type: http
+  udp: true
+- name: 美国 N01672
+  password: 'null'
+  port: 9002
+  server: 138.199.35.207
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 美国 N01475
+  password: 'null'
+  port: 9002
+  server: 138.199.35.216
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 美国 N01016
+  password: ''
+  port: 9002
+  server: 138.199.35.200
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+- type: hysteria
+  name: 法国 N00578
+  server: 62.210.70.191
+  port: 33221
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+    - h3
+  up: '11'
+  down: '55'
+  auth-str: dongtaiwang.com
+- name: 美国 N02823
+  port: 9002
+  server: 138.199.35.217
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: 美国 N03348
+  port: 9002
+  server: 138.199.35.198
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: 美国 N01925
+  password: 'null'
+  port: 9002
+  server: 138.199.35.217
+  skip-cert-verify: true
+  sni: 138.199.35.217
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 美国 N03428
+  password: 'null'
+  port: 9002
+  server: 138.199.35.218
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 美国 N03391
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 23.108.41.72
+  type: ss
+  udp: true
+- name: 美国 N03106
+  password: tta09q3b
+  port: 62000
+  server: 23.230.200.136
+  skip-cert-verify: true
+  type: socks5
+  username: uqywawrz
+  udp: true
+- name: 美国 N02167
+  port: 9002
+  server: 138.199.35.215
+  skip-cert-verify: true
+  sni: 138.199.35.215
+  tls: true
+  type: http
+  udp: true
+- name: 美国 N03423
+  password: 'null'
+  port: 9002
+  server: 138.199.35.214
+  skip-cert-verify: true
+  sni: 138.199.35.214
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 德国 N03180
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 152.233.20.235
+  type: ss
+  udp: true
+- name: 美国 N01225
+  password: ''
+  port: 9002
+  server: 138.199.35.197
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+- name: 美国 N01149
+  password: None
+  port: 9002
+  server: 138.199.35.206
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 美国 N01693
+  port: 9002
+  server: 138.199.35.206
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: 香港 N00334
+  type: vless
+  server: 181.215.18.22
+  port: 443
+  uuid: b0f584cf-d5a1-41db-92a5-aa5b22b24bed
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: www.ubuntu.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: nN-dapb9wZH7U5qxQ4PyJUnftMJO1KQK6pUqA_1feHE
+    short-id: fac2b6838ebd77f9
+  client-fingerprint: chrome
+- name: 美国 N02931
+  port: 9002
+  server: 138.199.35.216
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: 德国 N00333
+  type: vless
+  server: 46.28.69.209
+  port: 443
+  uuid: f129b529-b45c-4c42-887f-9c311e157b5d
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: www.ubuntu.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: u2PdzKen_5-t9FgXTEMyNTWEEjbVYDeBsWCTJxrZjhs
+    short-id: 4258ff6011769b10
+  client-fingerprint: chrome
+- name: 美国 N00926
+  password: 75bPoRcB
+  port: 62000
+  server: 216.132.114.27
+  skip-cert-verify: true
+  type: socks5
+  username: JzufiJ62
+  udp: true
+- name: 美国 N01986
+  port: 9002
+  server: 138.199.35.220
+  skip-cert-verify: true
+  sni: 138.199.35.220
+  tls: true
+  type: http
+  udp: true
+- name: 荷兰 N03202
+  client-fingerprint: qq
+  grpc-opts:
+    grpc-service-name: c8x3crmft37rre36
+  network: grpc
+  port: 443
+  server: 187.55.160.118
+  tls: true
+  type: vless
+  udp: true
+  uuid: 03d92e9d-fded-4cde-85a8-619bec6cfe1c
+  servername: quartz-nook.cdn.cachefleet.com
+- name: 美国 N00957
+  port: 9002
+  server: 138.199.35.201
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- type: hysteria
+  server: 38.174.184.194
+  port: 20022
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+    - h3
+  name: 美国 N03485
+- name: 巴西 N00266
+  type: ss
+  server: 151.244.213.54
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 巴西 N00093
+  type: ss
+  server: 151.244.213.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 美国 N02488
+  port: 9002
+  server: 138.199.35.205
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: 巴西 N00301
+  type: vmess
+  server: 151.244.213.51
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: 巴西 N00302
+  type: vmess
+  server: 151.244.213.26
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: 巴西 N00271
+  type: vmess
+  server: 151.244.213.53
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+- name: 美国 N03440
+  port: 8090
+  server: 50.184.176.222
+  skip-cert-verify: true
+  sni: 50.184.176.222
+  tls: true
+  type: http
+  udp: true
+- name: 巴西 N00297
+  type: vmess
+  server: 151.244.213.35
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: 巴西 N00299
+  type: vmess
+  server: 151.244.213.42
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  skip-cert-verify: true
+- name: 巴西 N00094
+  type: ss
+  server: 151.244.213.27
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 美国 N01599
+  password: 'null'
+  port: 9002
+  server: 138.199.35.195
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 美国 N01786
+  password: 'null'
+  port: 9002
+  server: 138.199.35.220
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 美国 N00345
+  type: vless
+  server: 137.175.6.36
+  port: 443
+  uuid: b21ad2f4-9e4e-4258-80de-5c862cd612c5
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: www.apple.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: -qa2Za31RKcgj6UhFXJAycyZlgZv1MTk813TKCajSnU
+    short-id: 757dc37bbfc27a79
+  client-fingerprint: chrome
+- name: 日本 N02867
+  password: ZWCdC3C1
+  port: 42000
+  server: 103.248.150.166
+  skip-cert-verify: true
+  type: socks5
+  username: x0dM1dTw
+  udp: true
+- type: hysteria
+  server: 137.175.82.41
+  port: 20022
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+    - h3
+  name: 美国 N03486
+- name: 巴西 N00269
+  type: vmess
+  server: 151.244.213.24
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+- type: hysteria
+  server: 137.175.82.44
+  port: 20022
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+    - h3
+  name: 美国 N03489
+- name: 巴西 N00270
+  type: vmess
+  server: 151.244.213.33
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+- name: 美国 N01041
+  port: 9002
+  server: 138.199.35.196
+  skip-cert-verify: true
+  sni: 138.199.35.196
+  tls: true
+  type: http
+  udp: true
+- name: 俄罗斯 N00347
+  type: ss
+  server: 31.77.143.194
+  port: 41697
+  cipher: chacha20-ietf-poly1305
+  password: wVLeGJNfDXwqQflLCSryq2
+  udp: true
+- name: 墨西哥 N02064
+  password: KsPAxZGn
+  port: 42000
+  server: 94.194.166.52
+  skip-cert-verify: true
+  type: socks5
+  username: userLRgK
+  udp: true
+- type: hysteria
+  server: 137.175.82.43
+  port: 20022
+  protocol: udp
+  up: 20 Mbps
+  down: 20 Mbps
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+    - h3
+  name: 美国 N03492
+- name: 日本 N02869
+  password: J5rM2xL9
+  port: 42000
+  server: 103.248.150.238
+  skip-cert-verify: true
+  type: socks5
+  username: tB4vN7qP
+  udp: true
+- type: hysteria
+  name: 美国 N00584
+  server: 137.175.82.42
+  port: 20022
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+    - h3
+  up: '20'
+  down: '20'
+  auth-str: dongtaiwang.com
+
+proxy-groups:
+  - {name: PROXY, type: select, proxies: ['美国 N03106', '爱尔兰 N00305', '美国 N00827', '美国 N02107', '美国 N01986', '美国 N01693', '美国 N01087', '美国 N01225', '美国 N01149', '美国 N02823', '美国 N02429', '美国 N01599', '美国 N03428', '美国 N01041', '美国 N02448', '美国 N01510', '美国 N01016', '美国 N01925', '美国 N03157', '美国 N02167', '美国 N02931', '美国 N01485', '美国 N03423', '美国 N02488', '美国 N01475', '美国 N01786', '美国 N00345', '美国 N01858', '美国 N03348', '美国 N01803', '美国 N01672', '美国 N00957', '美国 N01282', '新加坡 N00328', '香港 N00334', '美国 N00568', '美国 N03391', '美国 N03498', '美国 N03495', '美国 N00571', '德国 N00333', '美国 N00572', '美国 N00926', '美国 N00573', '美国 N03482', '德国 N03180', '美国 N03440', '美国 N03484', '美国 N00575', '美国 N00584', '美国 N03480', '法国 N00578', '美国 N03485', '日本 N02869', '日本 N02867', '新加坡 N00339', '墨西哥 N02064', '美国 N00565', '美国 N03477', '美国 N00591', '美国 N00592', '美国 N03492', '墨西哥 N00324', '美国 N03489', '巴西 N00266', '巴西 N00094', '巴西 N00093', '俄罗斯 N00347', '美国 N03487', '美国 N03481', '巴西 N00271', '巴西 N00302', '巴西 N00297', '巴西 N00269', '巴西 N00270', '巴西 N00299', '巴西 N00301', '美国 N03486', '美国 N03411', '美国 N01605', '荷兰 N03202', 'AUTO', 'DIRECT']}
+  - {name: AUTO, type: url-test, url: 'https://www.gstatic.com/generate_204', interval: 60, tolerance: 150, proxies: ['美国 N03106', '爱尔兰 N00305', '美国 N00827', '美国 N02107', '美国 N01986', '美国 N01693', '美国 N01087', '美国 N01225', '美国 N01149', '美国 N02823', '美国 N02429', '美国 N01599', '美国 N03428', '美国 N01041', '美国 N02448', '美国 N01510', '美国 N01016', '美国 N01925', '美国 N03157', '美国 N02167', '美国 N02931', '美国 N01485', '美国 N03423', '美国 N02488', '美国 N01475', '美国 N01786', '美国 N00345', '美国 N01858', '美国 N03348', '美国 N01803', '美国 N01672', '美国 N00957', '美国 N01282', '新加坡 N00328', '香港 N00334', '美国 N00568', '美国 N03391', '美国 N03498', '美国 N03495', '美国 N00571', '德国 N00333', '美国 N00572', '美国 N00926', '美国 N00573', '美国 N03482', '德国 N03180', '美国 N03440', '美国 N03484', '美国 N00575', '美国 N00584', '美国 N03480', '法国 N00578', '美国 N03485', '日本 N02869', '日本 N02867', '新加坡 N00339', '墨西哥 N02064', '美国 N00565', '美国 N03477', '美国 N00591', '美国 N00592', '美国 N03492', '墨西哥 N00324', '美国 N03489', '巴西 N00266', '巴西 N00094', '巴西 N00093', '俄罗斯 N00347', '美国 N03487', '美国 N03481', '巴西 N00271', '巴西 N00302', '巴西 N00297', '巴西 N00269', '巴西 N00270', '巴西 N00299', '巴西 N00301', '美国 N03486']}
+rules:
+  - GEOIP,CN,DIRECT
+  - MATCH,PROXY
